@@ -1,0 +1,6 @@
+{
+  "name": "SPARK — AI Party Host",
+  "description": "An elite party game application powered by Gemini AI, featuring 5 high-energy game modes, a stunning neon dark theme, customizable players, and screenshot-worthy share cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

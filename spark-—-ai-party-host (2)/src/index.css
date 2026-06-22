@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Righteous&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Righteous", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  
+  --color-bg-space: #08001A;
+  --color-violet-glow: #9B5DE5;
+  --color-pink-glow: #F15BB5;
+  --color-cyan-glow: #00F5D4;
+  --color-yellow-glow: #FFE44D;
+  --color-card-surf: #1A0A2E;
+  --color-text-muted: #8B7A9E;
+}
+
+/* Custom background styles, keyframes, particle background, scrollbars etc */
+html, body, #root {
+  background-color: #08001A;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Subtle CSS noise texture on Card surfaces */
+.card-noise {
+  position: relative;
+}
+.card-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  opacity: 0.04;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Gradient text loop animation for Logo */
+@keyframes text-gradient-loop {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-text-gradient {
+  background-size: 200% auto;
+  animation: text-gradient-loop 6s linear infinite;
+}
+
+/* Floating Particle drifting animations */
+@keyframes float-particle {
+  0% {
+    transform: translateY(110vh) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--particle-opacity, 0.5);
+  }
+  90% {
+    opacity: var(--particle-opacity, 0.5);
+  }
+  100% {
+    transform: translateY(-10vh) translateX(var(--particle-drift, 40px)) scale(0.8);
+    opacity: 0;
+  }
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: float-particle var(--particle-duration, 15s) linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glassmorphism custom standard helper */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+}
+
+/* Sweep effect for the card top accent bar */
+@keyframes sweep {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.accent-bar-sweep {
+  background-size: 200% 100%;
+  animation: sweep 4s linear infinite;
+}
+
+/* Spark bolt visual pulsing */
+@keyframes spark-pulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 8px #9B5DE588);
+  }
+  50% {
+    transform: scale(1.1) rotate(8deg);
+    filter: drop-shadow(0 0 16px #F15BB5cc);
+  }
+}
+.pulse-spark {
+  animation: spark-pulse 2s ease-in-out infinite;
+}
+
+/* FIX 7 & 2 Animations */
+@keyframes borderSpin {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes activePlayerPulse {
+  0%, 100% { box-shadow: 0 0 0 0 currentColor; transform: scale(1); }
+  50% { box-shadow: 0 0 12px 3px currentColor; transform: scale(1.05); }
+}
+
+.active-chip-pulse {
+  animation: activePlayerPulse 2s infinite ease-in-out;
+}
+
+@keyframes activePulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--pulse-color, rgba(155, 93, 229, 0.6)); }
+  50% { box-shadow: 0 0 0 6px rgba(0, 0, 0, 0); }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.active-chip-custom {
+  animation: slideInLeft 0.35s ease, activePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes completePulse {
+  0%   { background: linear-gradient(135deg, #9B5DE5, #F15BB5); transform: scale(1); }
+  30%  { background: linear-gradient(135deg, #00F5D4, #9B5DE5); transform: scale(0.95); }
+  60%  { background: linear-gradient(135deg, #FFE44D, #F15BB5); transform: scale(1.03); }
+  100% { background: linear-gradient(135deg, #9B5DE5, #F15BB5); transform: scale(1); }
+}
+
+.complete-tap-active {
+  animation: completePulse 0.6s ease-in-out forwards !important;
+}
+
+.animated-border-card {
+  position: relative;
+  z-index: 1;
+}
+
+.animated-border-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, #9B5DE5, #F15BB5, #00F5D4, #9B5DE5);
+  background-size: 300% 300%;
+  animation: borderSpin 4s linear infinite;
+  border-radius: 24px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.player-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  overflow: hidden;
+  width: 100%;
+}
+.waiting-players-scroll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+}
+.waiting-players-scroll::-webkit-scrollbar { display: none; }
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
